@@ -1,0 +1,21 @@
+directories:
+  output: dist-electron
+  buildResources: build
+appId: com.etherealpearl.editor
+productName: Ethereal Pearl
+win:
+  target:
+    - nsis
+    - portable
+nsis:
+  include: build/installer.nsh
+files:
+  - filter:
+      - out/**/*
+      - assets/**/*
+extraResources:
+  - from: out-game
+    to: game-runtime
+    filter:
+      - '**/*'
+electronVersion: 36.9.5
